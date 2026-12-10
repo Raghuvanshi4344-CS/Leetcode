@@ -1,9 +1,9 @@
 class Solution {
     public int singleNumber(int[] nums) {
-        int n=0;
+        int x=0;
         for(int i:nums){
-            n^=i;
+            x^=i;
         }
-        return n;
+        return x;
     }
 }
