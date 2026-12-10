@@ -1,14 +1,14 @@
 class Solution {
     public int pivotIndex(int[] nums) {
-        int sb=0;
+        int s=0;
         for(int i:nums){
-            sb+=i;
+            s+=i;
         }
-        int sa=0;
+        int s2=0;
         for(int i=0;i<nums.length;i++){
-            if(sa+nums[i]==sb) return i;
-            sa+=nums[i];
-            sb-=nums[i];
+            s2+=nums[i];
+            if(s==s2) return i;
+            s-=nums[i];
         }
         return -1;
     }
