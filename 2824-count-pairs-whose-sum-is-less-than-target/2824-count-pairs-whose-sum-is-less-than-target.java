@@ -1,10 +1,14 @@
 class Solution {
     public int countPairs(List<Integer> nums, int target) {
+        Collections.sort(nums);
+        int l=0,r=nums.size()-1;
         int res=0;
-        for(int i=0;i<nums.size();i++){
-            for(int j=i+1;j<nums.size();j++){
-                if(nums.get(i)+nums.get(j)<target) res++;
+        while(l<r){
+            if(nums.get(l)+nums.get(r)<target){
+                res+=(r-l);
+                l++;
             }
+            else r--;
         }
         return res;
     }
